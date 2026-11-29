@@ -104,6 +104,10 @@ categories:
     geosite: ["category-ai-!cn", google-gemini]
     exclude_attrs: [ads]
     domainlists: [ai-fmz200]
+    # ai ⊇ anthropic：只用 ai 的消费端（如只有一个 AI 出口的档位）靠这个包含关系覆盖 Claude。
+    # anthropic 的仓内补充（claude.app 等 dlc 未收录的自有域名）必须同时进 ai，否则 ai 漏掉它们，
+    # 这些域名在只引用 ai 的消费端落兜底、与其余 Claude 流量分处两个出口（spec 189 r1-P1-4）。
+    localdomains: data/anthropic-extra.txt
 
   # —— 广告 reject：anti-AD + hagezi 合并去重，再减去 curated 白名单 ——
   # 白名单修上游误杀：广告库为拦 App 内嵌广告，常把该 App 的媒体 CDN / 核心服务
